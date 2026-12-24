@@ -1,0 +1,20 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Connection check · Math Studio</title><style>
+*{box-sizing:border-box}body{max-width:890px;padding:22px;margin:auto;font:17px/1.55 system-ui;background:#f8f7f2;color:#182043}a{color:#4740bd;text-decoration:none;font-weight:650}header{display:flex;justify-content:space-between;font-size:14px}h1{font:normal clamp(36px,6vw,62px) Georgia;letter-spacing:-1px;margin:36px 0 8px}h2{font-size:21px;margin:24px 0 8px}article,details{padding:18px;border-radius:18px;background:white;margin:12px 0;border:1px solid #dfdfea}section{background:linear-gradient(130deg,#202956,#111832);color:white;padding:20px;border-radius:22px;margin:22px 0}button{padding:10px 18px;font:inherit;border:none;cursor:pointer;border-radius:24px;background:#68e8cd;color:#132043}output{color:#68e8cd}canvas{width:100%;height:285px;display:block}input[type=range]{width:100%;accent-color:#68e8cd}label{display:block;margin:10px 0}summary{cursor:pointer;font-weight:bold;color:#4542bd}small{display:block;margin:18px 0}#eq{font:23px Georgia;color:#ffd17e}p{margin:10px 0}textarea{font:inherit;width:100%;padding:12px;border-radius:12px}footer{margin:32px 0;font-size:15px}</style><header><a href="index.html">← Math Studio</a><span>Open Mathematics Library</span></header><h1>Connection check</h1><p>Run this on the published site with your VPN turned off. It checks this connection only. No results are submitted to Math Studio.</p>
+<section><button id=run>Run test</button><p id=status role=status>Ready</p></section>
+<h2>Check the diagrams</h2><article><a href="Unit_Circle.html">1 · The unit circle</a><p>Select 90°. Both tangent and secant should show “undefined”.</p><a href="Waves.html">2 · Shape a sine wave</a><p>Set B to 2. Check that you see two cycles and that Trace moves smoothly.</p></article>
+<p>Repeat on school Wi-Fi and mobile data. Ask a colleague abroad to try the same link. Record failures too, including a page that never opens. Do not include names, IP addresses or private links.</p>
+<label>Copy this test record if useful<textarea rows=8 id=record></textarea></label>
+<script>
+const get=id=>document.getElementById(id)
+get('run').onclick=async()=>{
+ let out=['Math Studio · '+new Date().toISOString(),'Country / network type: ','VPN off: ','Homepage opened: ']
+ if(location.protocol==='file:'){get('status').textContent='Offline copy. Publish the ZIP first to test network access.';return}
+ get('run').disabled=true;get('status').textContent='Checking both files…'
+ for(let [file,marker] of [['Unit_Circle.html','id=orbit'],['Waves.html','id=graph']]){
+ let ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000),t=performance.now()
+ try{let res=await fetch(file+location.search,{signal:ctrl.signal,cache:'no-store'});let body=await res.text();out.push(file+' '+(res.ok&&body.includes(marker)?'loaded':'unexpected response')+' · HTTP '+res.status+' · '+Math.round(performance.now()-t)+' ms')}
+ catch(e){out.push(file+' '+(ctrl.signal.aborted?'timeout':'request failed'))}finally{clearTimeout(timer)}
+ }
+ get('record').value=out.concat(['90° labels correct: ','Wave moves smoothly: ']).join('\n');get('status').textContent=out.slice(4).join(' / ');get('run').disabled=false
+}
+</script></html>

@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Shape a sine wave · Math Studio</title><style>
+*{box-sizing:border-box}body{max-width:890px;padding:22px;margin:auto;font:17px/1.55 system-ui;background:#f8f7f2;color:#182043}a{color:#4740bd;text-decoration:none;font-weight:650}header{display:flex;justify-content:space-between;font-size:14px}h1{font:normal clamp(36px,6vw,62px) Georgia;letter-spacing:-1px;margin:36px 0 8px}h2{font-size:21px;margin:24px 0 8px}article,details{padding:18px;border-radius:18px;background:white;margin:12px 0;border:1px solid #dfdfea}section{background:linear-gradient(130deg,#202956,#111832);color:white;padding:20px;border-radius:22px;margin:22px 0}button{padding:10px 18px;font:inherit;border:none;cursor:pointer;border-radius:24px;background:#68e8cd;color:#132043}output{color:#68e8cd}canvas{width:100%;height:285px;display:block}input[type=range]{width:100%;accent-color:#68e8cd}label{display:block;margin:10px 0}summary{cursor:pointer;font-weight:bold;color:#4542bd}small{display:block;margin:18px 0}#eq{font:23px Georgia;color:#ffd17e}p{margin:10px 0}textarea{font:inherit;width:100%;padding:12px;border-radius:12px}footer{margin:32px 0;font-size:15px}</style><header><a href="index.html">← Math Studio</a><span>Open Mathematics Library</span></header><h1>Shape a sine wave</h1><p>Imagine a buoy bobbing on the sea. How could you make it rise higher without making it bob faster?</p>
+<section><div id=eq></div><canvas id=graph aria-label="A sine wave over two pi radians, with adjustable height, frequency and midline"></canvas>
+<div id=stats></div>
+<label>Amplitude A &nbsp; <output id=oa></output><input type=range id=a min=0.25 max=3 step=0.01 value=1></label>
+<label>Frequency factor B &nbsp; <output id=ob></output><input type=range id=b min=0.5 max=4 step=0.01 value=1></label>
+<label>Midline D &nbsp; <output id=od></output><input type=range id=d min=-1 max=1 step=0.01 value=0></label>
+<button id=play>▶ Trace</button> <button id=reset>Reset</button></section>
+<h2>One change at a time</h2>
+<p>The faint curve is y = sin x. The gold curve is y = A sin(Bx) + D. The mint line marks its centre. All angles are in radians.</p>
+<article><b>1 · Height</b><p>Set A to 2. The wave stretches twice as far above and below its midline. Its peaks still occur at the same horizontal positions.</p>
+<b>2 · Timing</b><p>Set B to 2. The angle inside sine now grows twice as fast as x. One full cycle takes Bx = 2π, so its period is 2π/B. Count the cycles across the screen.</p>
+<b>3 · Sea level</b><p>Move D to 1. The whole wave rises by one unit. Its highest value is D + A and its lowest is D − A.</p></article>
+<h2>Try it for yourself</h2><details><summary>Can you make the wave touch 0 and 4 without crossing either?</summary><p>Its centre must be halfway between them, at 2. Its amplitude must also be 2. This slider only reaches D = 1, so the settings cannot produce that wave. The equation y = 2 sin x + 2 would work.</p></details>
+<details><summary>Can you fit three cycles between 0 and 2π with peaks at 3 and troughs at −1?</summary><p>Set B = 3 for three cycles, D = (3 − 1)/2 = 1 for the centre, and A = (3 − (−1))/2 = 2. Check the graph against y = 2 sin(3x) + 1.</p></details>
+<label><input id=seen type=checkbox> I explored this lesson</label><small id=storage></small><footer><a href="index.html">Return to the library</a> · <a href="Waves.html" download>Save offline</a></footer>
+<script>
+const el=id=>document.getElementById(id),g=el('graph'),c=g.getContext('2d'),tau=Math.PI*2,num=x=>+x.toFixed(3)
+let pos=0,frame=0
+function draw(){
+ const A=+el('a').value,B=+el('b').value,D=+el('d').value
+ el('oa').value=A;el('ob').value=B;el('od').value=D
+ el('eq').textContent='y = '+(A===1?'':A+' ')+'sin('+(B===1?'':B)+'x)'+(D===0?'':D>0?' + '+D:' − '+(-D))
+ el('stats').textContent='Range ['+num(D-A)+', '+num(D+A)+'] · Period ≈ '+num(tau/B)+' rad'
+ let w=g.clientWidth,h=g.clientHeight,r=Math.min(devicePixelRatio,2)
+ if(g.width!==Math.round(w*r)||g.height!==Math.round(h*r)){g.width=Math.round(w*r);g.height=Math.round(h*r)}
+ c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h)
+ const X=t=>26+(w-44)*t,Y=y=>h/2-10-y*(h-52)/8,F=t=>A*Math.sin(tau*B*t)+D
+ function path(col,width,f,N=1){c.beginPath();for(let i=0;i<=N;i++)c.lineTo(...f(i/N));c.strokeStyle=col;c.lineWidth=width;c.stroke()}
+ c.font='12px system-ui';c.textAlign='center';c.fillStyle='#e4e8ff'
+ for(let y=-4;y<=4;y++){path(y?'#ffffff22':'#ffffff77',1,t=>[X(t),Y(y)]);c.fillText(y,10,Y(y)+4)}
+ ;['0','π/2','π','3π/2','2π'].forEach((x,i)=>{path('#ffffff30',1,t=>[X(i/4),Y(8*t-4)]);c.fillText(x,X(i/4),h-9)})
+ path('#68e8cd',1.5,t=>[X(t),Y(D)])
+ path('#ffffff66',2,t=>[X(t),Y(Math.sin(tau*t))],512)
+ path('#ffc76c',3,t=>[X(t),Y(F(t))],640)
+ c.fillStyle='white';c.beginPath();c.arc(X(pos),Y(F(pos)),5,0,tau);c.fill()
+}
+function stop(){cancelAnimationFrame(frame);frame=0;el('play').textContent='▶ Trace'}
+el('play').onclick=()=>{if(frame)return stop();if(pos>=1)pos=0;let start=performance.now()-pos*10000;function tick(t){pos=Math.max(0,Math.min(1,(t-start)/10000));draw();if(pos<1)frame=requestAnimationFrame(tick);else stop()}frame=requestAnimationFrame(tick);el('play').textContent='Ⅱ Pause'}
+el('reset').onclick=()=>{stop();pos=0;el('a').value=el('b').value=1;el('d').value=0;draw()}
+for(let id of ['a','b','d'])el(id).oninput=draw
+window.addEventListener('resize',draw);draw()
+try{el('seen').checked=localStorage.getItem('ms.wave')==='yes'}catch{}
+el('seen').onchange=()=>{try{localStorage.setItem('ms.wave',el('seen').checked?'yes':'no');el('storage').textContent='Saved in this browser.'}catch{el('storage').textContent='Progress cannot be stored here.'}}
+</script></html>
