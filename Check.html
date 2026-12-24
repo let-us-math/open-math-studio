@@ -9,8 +9,8 @@ const get=id=>document.getElementById(id)
 get('run').onclick=async()=>{
  let out=['Math Studio · '+new Date().toISOString(),'Country / network type: ','VPN off: ','Homepage opened: ']
  if(location.protocol==='file:'){get('status').textContent='Offline copy. Publish the ZIP first to test network access.';return}
- get('run').disabled=true;get('status').textContent='Checking both files…'
- for(let [file,marker] of [['Unit_Circle.html','id=orbit'],['Waves.html','id=graph']]){
+ get('run').disabled=true;get('status').textContent='Checking all three files…'
+ for(let [file,marker] of [['index.html','id=app'],['Unit_Circle.html','id=orbit'],['Waves.html','id=graph']]){
  let ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000),t=performance.now()
  try{let res=await fetch(file+location.search,{signal:ctrl.signal,cache:'no-store'});let body=await res.text();out.push(file+' '+(res.ok&&body.includes(marker)?'loaded':'unexpected response')+' · HTTP '+res.status+' · '+Math.round(performance.now()-t)+' ms')}
  catch(e){out.push(file+' '+(ctrl.signal.aborted?'timeout':'request failed'))}finally{clearTimeout(timer)}
