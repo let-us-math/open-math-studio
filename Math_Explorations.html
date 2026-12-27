@@ -360,7 +360,7 @@ function go(v){
 function leave(v){$('network').hidden=true;live=null;run=null;dlg.close();if(v==='board')board();else if(v==='classroom')classroom();else if(v==='library')location.href=$('libraryLink').href;else home()}
 function home(scroll=true){
  topView('home',`<section class="hero">${heroArt()}<div><h1>Math Explorations</h1><p>Play at your own pace or race the clock.</p><div class="row">${btn(ic('shuffle')+'Quick play','quick()','gold')}</div></div></section>
- <div class="row spread galleryHead wrap"><h2>Choose a game</h2>${tabs([ic('practice')+'Practice',ic('clock')+'Sprint'],mode,'changeMode')}</div>
+ <a href="Math_Summit.html" style="display:block;margin-top:18px;padding:15px 22px;border-radius:15px;background:#332c80;color:white;font-weight:bold">Math Summit &nbsp; · &nbsp; Try 10 challenge questions →</a><div class="row spread galleryHead wrap"><h2>Choose a game</h2>${tabs([ic('practice')+'Practice',ic('clock')+'Sprint'],mode,'changeMode')}</div>
  <div class="cards">${games.concat({title:'Classroom',tag:'Live competition',desc:'Host a round or join with your team.',color:'#5942ae'}).map((g,i)=>{
  let best=Math.max(0,...scores.filter(r=>r.g===i).map(r=>r.score)),lab=mode?best?'Best · '+best+' / 1,000':'':practice[i]?practice[i]+' solved':''
  return `<button class="card" style="--tint:${g.color}" onclick="${i===5?'classroom()':'setup('+i+')'}"><div class="cover">${art(i)}</div><div class="cardtext"><span class="round">${ic('arrow',21)}</span><span class="tag">${g.tag}</span><h3>${g.title}</h3><p>${g.desc}</p>${lab?'<span class="record">'+lab+'</span>':''}</div></button>`}).join('')}</div>`,scroll)
