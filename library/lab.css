@@ -1,0 +1,22 @@
+#visual{--navy:#102339;--aqua:#64e2cd;max-width:100%;min-width:0;scroll-margin-top:96px;margin:26px 0 42px;font:16px/1.55 system-ui;letter-spacing:0;background:var(--navy);color:#eff5ff;border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 9px 24px #10233913}
+#visual *{box-sizing:border-box}
+#visual .vh{padding:22px 5% 12px}#visual .vh small{color:var(--aqua);font:700 11px system-ui;letter-spacing:2px}
+#visual h3{color:white;font:600 clamp(24px,3vw,34px)/1.15 Georgia;letter-spacing:-.025em;margin:9px 0}
+#visual p{font:inherit;line-height:1.55;color:#ccdaeb;margin:8px 0}
+#visual canvas{display:block;width:100%;height:auto;touch-action:pan-y;outline-offset:-3px}
+#visual canvas.move{touch-action:none;cursor:grab}
+#visual .panel{padding:0 5% 20px}#visual .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:10px 19px}
+#visual label{display:block;color:#e2ebf9;font:500 14px/1.5 system-ui;min-width:0}
+#visual output{float:right;color:var(--aqua);font-weight:700;font-variant-numeric:tabular-nums}
+#visual input,#visual select{border:1px solid #55738f;border-radius:9px;background:#0a1a2c;color:white;min-width:0;width:100%;padding:9px;font:16px system-ui}
+#visual input[type=range]{padding:0;display:block;accent-color:var(--aqua);margin:0;height:32px;cursor:pointer}
+#visual button{background:#203e58;color:white;border:1px solid #56718c;padding:8px 14px;font:600 14px system-ui;border-radius:20px;cursor:pointer;white-space:normal}
+#visual button:hover,#visual button:first-child{background:var(--aqua);color:#0c2634}
+#visual :focus-visible{outline:3px solid #ffc66b}
+#visual .tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+#visual .answerbox{white-space:pre-line;overflow-wrap:anywhere;padding:14px 16px;border-left:3px solid var(--aqua);border-radius:4px 12px 12px 4px;background:#1a354d;color:#f1faff;font:500 16px/1.62 system-ui;font-variant-numeric:tabular-nums;margin:15px 0 2px}
+#visual .guide{color:#b6cde1;font:14px/1.5 system-ui;margin:12px 0}
+#visual .equation{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}#visual .equation label{flex:1 1 175px}
+@media(max-width:500px){#visual .answerbox{font-size:15px}#visual .vh{padding-top:16px}}
+.readingEdition .katex:not(.katex-display .katex){display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;padding-block:3px}
+#visual .tools button:disabled{opacity:.55}
