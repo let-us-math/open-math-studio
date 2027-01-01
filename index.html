@@ -1,81 +1,60 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Math Studio · Learn, explore and play</title>
-<meta name="description" content="Explore a parabola, follow a worked example, play a maths game or try Math Summit. A free mathematics studio by Vamsi Krishna Daruri.">
-<script>function legacy(){const h=location.hash;if(/^#(chapter-|unitlab|wavelab|unitnotes|notes|saved|home)/.test(h))location.replace('library/algebra-trigonometry/index.html'+location.search+h);if(h==='#books')location.replace('library.html#books')}legacy();addEventListener('hashchange',legacy);try{document.documentElement.classList.toggle('night',localStorage.getItem('studio.theme')==='dark')}catch{}</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Studio · Learn, explore, play and compete</title>
+<meta name="description" content="Choose a textbook, explore a mathematical idea, play Math Odyssey or try a Math Summit competition round.">
+<script>try{document.documentElement.classList.toggle('night',localStorage.getItem('studio.theme')==='dark')}catch{}</script>
 <style>
-*{box-sizing:border-box}html{--paper:#f8f7f1;--ink:#16243a;--muted:#52617a;--rule:#dcdedb;--accent:#5145bc;--card:#fff;--chip:#edeafc;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-.night{color-scheme:dark;--paper:#0c1423;--ink:#f6f6ff;--muted:#bccadd;--rule:#303e56;--card:#142237;--accent:#bdb5ff;--chip:#282957}
-body{max-width:1260px;margin:auto;padding:0 clamp(16px,4vw,56px)}h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{background:none;border:none;cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid #f0a42f;outline-offset:3px}
-header,nav,.logo,.row,footer,.links,.route{display:flex;align-items:center}header,footer,.row{justify-content:space-between;gap:18px}header{padding:22px 0}nav{gap:clamp(14px,2.5vw,36px);font-weight:600;font-size:15px}
-.logo{gap:10px;font-size:23px;letter-spacing:-1px;font-weight:750;white-space:nowrap}.logo i{background:#5247bf;color:#fff;font:italic 700 30px/40px Georgia;width:40px;text-align:center;border-radius:13px}nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}#theme,#motion{width:41px;height:41px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:22px;flex:none}#theme{background:var(--card)}.row{margin:34px 0 17px;flex-wrap:wrap}
-.hero{display:grid;grid-template-columns:1fr 1.08fr;background:radial-gradient(ellipse at 86% 18%,#19465a88,transparent 52%),linear-gradient(115deg,#141c38,#1c2651 55%,#112d3b);color:white;border-radius:28px;overflow:hidden;align-items:center}
-.copy{padding:clamp(26px,4vw,54px) 0 clamp(26px,4vw,54px) clamp(24px,4vw,54px)}.tag{font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:#81edd9}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.045em;line-height:1.08}h1{font-size:clamp(45px,5vw,70px);margin:18px 0}h1 em{font-weight:400;color:#93f1dc}.copy p{font-size:clamp(16px,1.4vw,18px);color:#d9e2f4;max-width:430px}
-.cta{display:inline-flex;align-items:center;gap:21px;padding:12px 21px;background:#84eed8;color:#0f2438;font-weight:700;border-radius:32px;margin-top:24px}.cta:hover{background:#aaf8e7}.plot{min-width:0;padding:16px 4% 18px;position:relative}.plot svg{width:100%;display:block;touch-action:pan-y;cursor:ew-resize;overflow:visible}.plot text{font:500 17px Arial}.hint{color:#c3d7e5;display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px}#motion{border-color:#ffffff51;font-size:15px;color:#fff}
-h2{font-size:clamp(31px,3.3vw,43px)}form{display:flex;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:26px;padding:2px 5px 2px 17px}form input{min-width:0;width:245px;border:0;background:none;font-size:15px;padding:7px 0}form button{color:var(--accent);font-size:21px;width:36px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--rule);transition:transform .22s,box-shadow .22s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #0f183810}.art{display:block;width:100%;height:auto}.description{padding:21px 23px 24px}.description small{font-size:11px;letter-spacing:1.45px;font-weight:700;color:var(--accent);text-transform:uppercase}h3{font-size:clamp(26px,2.3vw,34px);margin:10px 0}h3 span{float:right;font:500 23px Arial;color:var(--accent)}.description p,footer{color:var(--muted)}.links{gap:10px;flex-wrap:wrap}.links a{background:var(--chip);color:var(--accent);font-size:14px;font-weight:650;padding:9px 16px;border-radius:22px}
-.route{margin-top:26px;padding:23px 0;border-block:1px solid var(--rule);justify-content:space-between;gap:15px;flex-wrap:wrap}.route b{font-size:18px;letter-spacing:-.4px}.route p{color:var(--muted);font-size:15px}#resume:empty{display:none}footer{padding:30px 0 42px;font-size:14px;flex-wrap:wrap}footer a{font-weight:650;color:var(--accent)}
-@media(max-width:930px){.cards{gap:12px}.description{padding:16px}.copy{padding-right:10px}.description p{font-size:15px}nav{gap:15px;font-size:14px}.logo{font-size:20px}}
-@media(max-width:790px){header{flex-wrap:wrap;gap:12px;padding:15px 0}nav{order:3;width:100%;justify-content:space-between;gap:5px}nav a{padding:5px 0}.hero{grid-template-columns:1fr}.copy{padding:26px 23px 0}.copy p{max-width:540px}.plot{max-width:540px;width:100%;margin:auto;padding-top:0}.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:30% auto}.art{height:100%;object-fit:cover}.description{padding:16px 14px}h3{margin:6px 0;font-size:25px}.row{margin:25px 0 14px;gap:13px}form{width:100%}form input{flex:1}.hero{border-radius:20px}h1{margin:10px 0;font-size:42px}.cta{margin-top:16px}.hint{font-size:13px}.route{margin-top:18px}.links{gap:6px}.links a{padding:8px 10px;font-size:13px}}
-@media(max-width:390px){nav{font-size:12px}.description small{font-size:10px}h3{font-size:22px}.card{grid-template-columns:24% auto}.tag{font-size:10px;letter-spacing:1.3px}h1{font-size:37px}.description p{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
-</style>
-<header><a class="logo" href="index.html"><i>π</i>Math Studio</a><nav><a href="library.html#books">Textbooks</a><a href="explore-100/index.html">Explore 100</a><a href="odyssey/index.html">Odyssey</a><a href="Math_Summit.html">Math Summit</a></nav><button id="theme" aria-label="Change colour theme">☾</button></header>
-<main>
-<div class="links" id="resume"></div>
-<section class="hero"><div class="copy"><div class="tag">Explore 100 &nbsp; / &nbsp; Investigation 01</div><h1>What makes a<br><em>parabola?</em></h1><p>Move the gold point along the curve. Can you see why the two marked distances always stay equal?</p><a class="cta" id="investigate" href="explore-100/index.html#play/1">Explore the parabola <span>→</span></a></div>
-<div class="plot"><svg id="parabola" viewBox="0 0 530 328" tabindex="0" role="slider" aria-label="Point on the parabola. Use left and right arrow keys." aria-valuemin="-200" aria-valuemax="200" aria-valuenow="130">
-<defs><pattern width="32" height="32" id="grid" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#a1dcff" opacity=".14"/></pattern><radialGradient id="mist"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="fade"><ellipse cx="265" cy="165" rx="315" ry="210" fill="url(#mist)"/></mask></defs>
-<rect width="530" height="328" fill="url(#grid)" mask="url(#fade)"/>
-<g id="fan" stroke="#8bbee7" opacity=".22"></g>
-<path d="M265 20V300" stroke="#b8c4ff" stroke-dasharray="4 6" opacity=".5"/><path d="M24 290H506" stroke="#afa5ff" stroke-width="2"/>
-<path d="M45 28.33333 Q265 431.66667 485 28.33333" stroke="#76edda" fill="none" stroke-width="4" stroke-linecap="round"/>
-<path id="rays" stroke="#ffcf77" stroke-width="2.8" fill="none"/><path id="square" fill="none" stroke="#ffcf77" stroke-width="1.6"/>
-<circle cx="265" cy="170" r="6" fill="#fff"/><text x="251" y="156" id="focus" fill="white" text-anchor="end">Focus</text><text x="24" y="315" fill="#d4caff">Directrix</text>
-<circle id="halo" r="18" fill="#ffcd732a"/><circle id="point" r="8" fill="#ffd281" stroke="#fff1cb" stroke-width="2"/><circle id="foot" r="5" fill="#ffd281"/>
-<path id="marks" stroke="#fff4ca" stroke-width="3"/>
-</svg><div class="hint"><button id="motion" aria-label="Play point movement">▶︎</button><span id="value">Drag the point or press play</span></div></div></section>
-<div class="row"><h2>Choose your next step</h2><form action="library.html#books"><input name="q" placeholder="Search 394 lessons and topics" aria-label="Search textbooks" required><button aria-label="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></button></form></div>
-<div class="cards" id="games">
-<a class="card" href="library.html#books"><svg class="art" viewBox="0 0 360 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="128" fill="#28295e"/><g id="waves" fill="none"></g><circle cx="180" cy="64" r="6" fill="#ffd583"/></svg><div class="description"><small>Learn &nbsp; / &nbsp; 4 books</small><h3>Textbooks <span>→</span></h3><p>Start with an idea, follow a worked example and test your understanding.</p></div></a>
-<a class="card" href="odyssey/index.html"><svg class="art" viewBox="0 0 360 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="128" fill="#114c52"/><g id="tiles" transform="translate(180 64) rotate(-12)"></g></svg><div class="description"><small>Play &nbsp; / &nbsp; 20 voyages</small><h3>Math Odyssey <span>→</span></h3><p>Launch supplies, chart sea routes and solve new puzzles on every voyage.</p></div></a>
-<a class="card" href="Math_Summit.html"><svg class="art" viewBox="0 0 360 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="128" fill="#382458"/><g id="peaks" fill="none"></g><circle cx="180" cy="23" r="6" fill="#ffd581"/></svg><div class="description"><small>Challenge &nbsp; / &nbsp; 10 questions</small><h3>Math Summit <span>→</span></h3><p>Try a competition round at your own pace, or join a contest with your class.</p></div></a>
-</div>
-<section class="route"><div><b>Follow one idea through the studio</b><p>See how a quadratic becomes a flight path.</p></div><div class="links"><a href="library/algebra-trigonometry/index.html#chapter-5/5.1">1 &nbsp; Quadratics</a><a href="explore-100/index.html#play/1">2 &nbsp; Parabola lab</a><a href="odyssey/index.html#1">3 &nbsp; Sunshot</a></div></section>
-</main>
-<footer><div>Created by <a href="https://www.linkedin.com/in/vamsikrishna7/">Vamsi Krishna Daruri</a><br>Mathematics Educator &amp; Head of Department<br>An independent educational initiative supporting accessible, interactive mathematics learning.</div><div>Access for free at openstax.org<br><a href="credits.html">OpenStax sources, licences and adaptations</a></div></footer>
-<script>
-const el=id=>document.getElementById(id),svg=el('parabola'),btn=el('motion')
-function theme(){const d=document.documentElement.classList.contains('night');el('theme').textContent=d?'☀':'☾';el('theme').setAttribute('aria-label',d?'Use light mode':'Use dark mode')}
-theme();el('theme').onclick=()=>{let d=document.documentElement.classList.toggle('night');theme();try{localStorage.setItem('studio.theme',d?'dark':'light')}catch{}}
-let x=130,frame=0
-function draw(v){
- x=Math.max(-200,Math.min(200,v));const u=265+x,y=230-x*x/240,d=290-y
- for(let id of ['point','halo','foot']){el(id).setAttribute('cx',u);el(id).setAttribute('cy',id==='foot'?290:y)}
- el('rays').setAttribute('d',`M265 170L${u} ${y}V290`)
- el('square').setAttribute('d',`M${u} 278h12v12`)
- let a=(265+u)/2,b=(170+y)/2,h=7*(y-170)/d,k=-7*x/d
- el('marks').setAttribute('d',`M${a-h} ${b-k}l${2*h} ${2*k}M${u-7} ${(y+290)/2}h14`)
- el('focus').setAttribute('x',x<0?279:251);el('focus').setAttribute('text-anchor',x<0?'start':'end')
- svg.setAttribute('aria-valuenow',Math.round(x));svg.setAttribute('aria-valuetext','Both distances '+(d/60).toFixed(2)+' units')
- el('value').textContent='Both distances = '+(d/60).toFixed(2)+' units'
+*{box-sizing:border-box}html{--paper:#faf9f4;--ink:#17233b;--sub:#536179;--line:#dedfdc;--card:white;--link:#5147bf}
+.night{color-scheme:dark;--paper:#101728;--ink:#f3f5ff;--sub:#bcc7de;--line:#344058;--card:#1b253c;--link:#bcb7ff}
+body{margin:auto;width:min(92%,1180px);background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,footer,.brand,.action,#resume{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:750;letter-spacing:-1px}
+.brand i{background:#5247c7;color:white;width:39px;text-align:center;border-radius:12px;font:italic bold 31px/39px Georgia,serif}
+button{font:inherit;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);padding:10px 17px;border-radius:30px;cursor:pointer;color:inherit}
+h1,h2{font-family:Georgia,serif;line-height:1.08;letter-spacing:-.045em;margin:0}
+h1{font-size:clamp(36px,5vw,66px);text-wrap:balance}
+.intro{text-align:center;margin:clamp(30px,6vh,74px) auto 36px}
+p{color:var(--sub);margin:13px 0 0;text-wrap:pretty}
+.intro p{font-size:17px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+a{color:var(--link);font-weight:600;text-underline-offset:4px}
+nav a{color:inherit;font-weight:400;text-decoration:none;overflow:hidden;border:1px solid var(--line);background:var(--card);border-radius:21px;box-shadow:0 5px 15px #15295706;display:flex;flex-direction:column;transition:transform .24s,box-shadow .24s}
+:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+svg{width:100%;display:block;flex:none}
+section{padding:23px;display:flex;flex-direction:column;flex:1}
+small{font-weight:750;text-transform:uppercase;letter-spacing:.13em;font-size:12px}
+small,.action{color:var(--accent)}.night :is(small,.action){color:var(--bright)}
+h2{font-size:clamp(25px,2.45vw,34px);margin-top:9px}
+section p{margin:12px 0 24px;font-size:15px}
+.action{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;font-size:15px;font-weight:650}
+b{font-size:22px;line-height:1;transition:transform .3s}
+#resume{flex-wrap:wrap;justify-content:center;font-size:14px}
+#resume:not(:empty){padding-top:24px}
+footer{border-top:1px solid var(--line);margin-top:54px;padding:22px 0 30px;font-size:13px;color:var(--sub);line-height:1.65}
+footer div:last-child{text-align:right}
+@media(prefers-reduced-motion:no-preference){
+@media(hover:hover){nav a:hover{transform:translateY(-5px);box-shadow:0 10px 24px #15295714}}
+nav a:is(:hover,:focus-visible) b{transform:translateX(4px)}
+.move{animation:float 3s ease-in-out 1 alternate both;transform-origin:center}
+nav a:is(:hover,:focus-visible) .move{animation:rock 2.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes rock{50%{transform:translateY(-4px) rotate(-2deg)}}
 }
-function stop(){cancelAnimationFrame(frame);frame=0;btn.textContent='▶︎';btn.setAttribute('aria-label','Play point movement')}
-btn.onclick=()=>{if(frame)return stop();let t=performance.now(),a=Math.asin(x/200);btn.textContent='Ⅱ';btn.setAttribute('aria-label','Pause point movement');function step(now){draw(200*Math.sin(a+(now-t)/1700));frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step)}
-function move(e){stop();draw(new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x-265)}
-svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);move(e)};svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))move(e)}
-svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();stop();draw(e.key==='Home'?-200:e.key==='End'?200:x+(['ArrowRight','ArrowUp'].includes(e.key)?5:-5))}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
-draw(130)
-let fan='',waves='',tiles='',peaks=''
-for(let t=-208;t<=208;t+=16){let u=265+t,y=230-t*t/240;fan+=`<path d="M${u-70} ${y+70*t/120}l140 ${-140*t/120}"/>`}
-for(let j=-5;j<=5;j++){
- let d='';for(let i=0;i<=360;i+=2)d+=(i?'L':'M')+i+' '+(64+45*Math.sin((i-180)/38+j*.22)+j*3).toFixed(2)
- waves+=`<path stroke="${j?'#aca9ff':'#80f1dd'}" opacity="${j?.42:1}" stroke-width="${j?1.2:3}" d="${d}"/>`
- for(let k=-3;k<=3;k++)tiles+=`<path d="M${j*40-19} ${k*40-19}h38v38z" transform="rotate(${90*((Math.abs(j+2*k))%4)} ${j*40} ${k*40})" fill="${!j&&!k?'#ffd581':['#58caba','#1b7576','#96e0cc','#329a97'][Math.abs(j*3+k)%4]}" opacity="${1-Math.abs(j)*.12}"/>`
+@media(max-width:990px){nav{grid-template-columns:1fr 1fr}svg{height:150px;object-fit:cover}section{padding:18px}footer{display:block}footer div:last-child{text-align:left;margin-top:12px}}
+@media(max-width:650px){
+header{padding:12px 0}.brand{font-size:19px}.intro{margin:24px auto;text-align:left}.intro p{font-size:15px;margin-top:9px}
+nav{grid-template-columns:1fr;gap:12px}nav a{display:grid;grid-template-columns:28% 1fr;border-radius:15px}
+svg{height:100%;min-height:102px}section{padding:13px 22px 13px 14px;position:relative}small{font-size:10px}h2{margin-top:4px;font-size:24px}section p{font-size:13px;line-height:1.4;margin:6px 0 0}
+.action{font-size:0;gap:0;position:absolute;right:8px;top:19px;border:0;padding:0}b{font-size:17px}footer{margin-top:28px}
 }
-for(let i=0;i<13;i++)peaks+=`<path stroke="${i?'#cb9cf6':'#ffcf83'}" stroke-width="${i?1.5:3}" opacity="${1-i*.06}" transform="translate(0 ${i*9})" d="M-5 90L60 48 99 76 180 23 246 74 286 44 365 90"/>`
-for(let [id,markup] of Object.entries({fan,waves,tiles,peaks}))el(id).innerHTML=markup
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header><div class="brand"><i aria-hidden="true">π</i>Math Studio</div><button id="theme">Dark mode</button></header>
+<main><div class="intro"><h1>What would you like to do?</h1><p>New here? Start with <strong>Textbooks</strong> for a guided lesson, or choose any path below.</p></div><nav aria-label="Choose a learning path"><a href="library.html#books" style="--accent:#5144bc;--bright:#b6afff"><svg aria-hidden="true" style="background:#343277" viewBox="0 0 280 170"><path d="M40 38v10m-5-5h10" stroke="#fff6d9" stroke-width="1.6"/><path d="M229 47v10m-5-5h10" stroke="#fff6d9" stroke-width="1.6"/><path d="M65 21v10m-5-5h10" stroke="#fff6d9" stroke-width="1.6"/><g class="move"><g transform="translate(0 34)"><path d="M59 85q-9-10 0-22l89-31 72 30v22l-89 33Z" fill="#736ad4"/><path d="M131 97l87-32v16l-87 32q-6-8 0-16" fill="#fff3d9"/><path d="M59 63l89-32 73 30-92 34Z" fill="#aca4ff"/><path d="M75 70l88-33M145 100l68-25" opacity=".32" stroke="#252251" stroke-width="2"/></g><g transform="translate(-10 5)"><path d="M59 85q-9-10 0-22l89-31 72 30v22l-89 33Z" fill="#e29860"/><path d="M131 97l87-32v16l-87 32q-6-8 0-16" fill="#fff3d9"/><path d="M59 63l89-32 73 30-92 34Z" fill="#ffcb7a"/><path d="M75 70l88-33M145 100l68-25" opacity=".32" stroke="#252251" stroke-width="2"/></g><g transform="translate(4 -25)"><path d="M59 85q-9-10 0-22l89-31 72 30v22l-89 33Z" fill="#3fafa9"/><path d="M131 97l87-32v16l-87 32q-6-8 0-16" fill="#fff3d9"/><path d="M59 63l89-32 73 30-92 34Z" fill="#8ce6df"/><path d="M75 70l88-33M145 100l68-25" opacity=".32" stroke="#252251" stroke-width="2"/></g><path d="M171 59l14-5v29l-7-4-7 9Z" fill="#eb6b59"/><path d="M114 40l28-10 20 8-29 11Z" fill="#fff7d9"/></g></svg><section><small>Learn</small><h2>Textbooks</h2><p>Pick a topic and follow a worked example, step by step.</p><span class="action">Browse 4 books<b aria-hidden="true">→</b></span></section></a><a href="explore-100/index.html" style="--accent:#086c63;--bright:#84e4cd"><svg aria-hidden="true" style="background:#0e5059" viewBox="0 0 280 170"><g stroke="#9beee1" opacity=".16"><path d="M0 0v180M0 0h280"/><path d="M20 0v180M0 20h280"/><path d="M40 0v180M0 40h280"/><path d="M60 0v180M0 60h280"/><path d="M80 0v180M0 80h280"/><path d="M100 0v180M0 100h280"/><path d="M120 0v180M0 120h280"/><path d="M140 0v180M0 140h280"/><path d="M160 0v180M0 160h280"/><path d="M180 0v180M0 180h280"/><path d="M200 0v180M0 200h280"/><path d="M220 0v180M0 220h280"/><path d="M240 0v180M0 240h280"/><path d="M260 0v180M0 260h280"/><path d="M280 0v180M0 280h280"/></g>
+<path d="M20 100H260m-120-90v150" stroke="#95cfcf"/><path d="M40 25Q140 245 240 25" fill="none" stroke="#7cf5db" stroke-width="4"/><path d="M200 95.4V135H140" fill="none" stroke="#ffda86" stroke-dasharray="4 4"/><circle cx="140" cy="135" r="5" fill="#fff"/><circle cx="200" cy="95.4" r="7" fill="#ffce75"/></svg><section><small>Investigate</small><h2>Explore 100</h2><p>Change a graph, test a prediction and see what happens.</p><span class="action">Explore 100 activities<b aria-hidden="true">→</b></span></section></a><a href="odyssey/index.html" style="--accent:#2859a3;--bright:#9bcaff"><svg aria-hidden="true" style="background:#243f76" viewBox="0 0 280 170"><path d="M40 38v10m-5-5h10" stroke="#fff6d9" stroke-width="1.6"/><path d="M229 47v10m-5-5h10" stroke="#fff6d9" stroke-width="1.6"/><path d="M65 21v10m-5-5h10" stroke="#fff6d9" stroke-width="1.6"/><circle cx="175" cy="76" r="48" fill="#ffbf81"/><path d="M0 116Q55 94 145 117T280 106V190H0" fill="#557bc2"/><g class="move"><path d="M84 112H197L174 134H105Z" fill="#102c52"/><path d="M143 23v91" stroke="#ffdfa3" stroke-width="3"/><path d="M135 32L83 105H135Z" fill="#fff7db"/><path d="M151 48L191 105H151Z" fill="#81e4db"/><path d="M143 23l-24 7 24 6" fill="#fa785e"/></g><path d="M0 130Q40 114 92 129T190 127T280 132V180H0" fill="#4198bc"/><path d="M0 138Q30 157 95 140T201 143T280 141V180H0" fill="#175077"/><path d="M75 150h47m20 8h28m-7-22h34" stroke="#91e4db" stroke-width="2"/></svg><section><small>Play</small><h2>Math Odyssey</h2><p>Solve puzzles to navigate a series of mathematical adventures.</p><span class="action">Choose a voyage<b aria-hidden="true">→</b></span></section></a><a href="Math_Summit.html" style="--accent:#a13c35;--bright:#ffb492"><svg aria-hidden="true" style="background:#653951" viewBox="0 0 280 170"><path d="M40 38v10m-5-5h10" stroke="#fff6d9" stroke-width="1.6"/><path d="M229 47v10m-5-5h10" stroke="#fff6d9" stroke-width="1.6"/><path d="M65 21v10m-5-5h10" stroke="#fff6d9" stroke-width="1.6"/><circle cx="110" cy="81" r="48" fill="#ffb877"/><path d="M0 143L66 71l63 59 66-67 85 72V180H0" fill="#ab627b"/><path d="M26 175L152 51 272 175" fill="#f88e68"/><path d="M152 51L126 132l28-16-13 54h131" fill="#653f67"/><path d="M102 100l50-49 44 45-27-12 2 15-23-18-18 23 3-17Z" fill="#fff3d9"/><path d="M152 54V14" stroke="#fff" stroke-width="2"/><path d="M153 15q11-5 19 0t16 0v16q-9 5-18 0t-17 0" fill="#ffcc62"/><path d="M0 140L54 119l89 51 89-50 48 16v44H0" fill="#382f53"/></svg><section><small>Compete</small><h2>Math Summit</h2><p>Try 10 practice questions before a classroom competition.</p><span class="action">Start a trial<b aria-hidden="true">→</b></span></section></a></nav><div id="resume"></div></main><footer><div>Created by <a href="https://www.linkedin.com/in/vamsikrishna7/">Vamsi Krishna Daruri</a><br>Mathematics Educator &amp; Head of Department<br>An independent educational initiative supporting accessible, interactive mathematics learning.</div><div>Access for free at openstax.org<br><a href="credits.html">OpenStax sources, licences and adaptations</a></div></footer><script>
+const el=id=>document.getElementById(id)
+function theme(){el('theme').textContent=document.documentElement.classList.contains('night')?'Light mode':'Dark mode'}
+theme()
+el('theme').onclick=()=>{let d=document.documentElement.classList.toggle('night');theme();try{localStorage.setItem('studio.theme',d?'dark':'light')}catch{}}
 function resume(){try{
  let box=el('resume');box.replaceChildren();let last=JSON.parse(localStorage.getItem('studio.recent.reading'))
  if(last&&['algebra-trigonometry','calculus-1','high-school-statistics','contemporary-mathematics'].includes(last.book)&&/^\d+\.\d+$/.test(last.id)){
@@ -83,4 +62,4 @@ function resume(){try{
  let slot=localStorage.getItem('odyssey.slot')||'0',old=JSON.parse(localStorage.getItem('odyssey.v1.'+slot));if(old&&old.last){let a=document.createElement('a');a.href='odyssey/index.html#'+Number(old.last);a.textContent='Resume Odyssey · Voyage '+Number(old.last)+' →';a.style.marginBottom='16px';box.append(a)}
 }catch{}}
 resume();addEventListener('pageshow',resume)
-</script></html>
+</script></body></html>
