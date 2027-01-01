@@ -1,0 +1,24 @@
+workshop(20,'Residual means observed minus predicted. Compare models by the sum of squared residuals (SSE).',(i,{graph,alt})=>{
+let m=i%3+1,b=i+2,d=[1,-2,3,-1,2,-3,4,-4][i],Y=[0,1,2,3].map(x=>m*x+b+(x===3?d:0)),eq=`y = ${m}x + c`,k=b+d/4,S=x=>Y.reduce((s,y,n)=>s+(y-m*n-x)**2,0),tag=`data set ${i+1}`;
+return [`Sample ${i+1}`,`For ${tag}, inputs 0, 1, 2, 3 give ${Y.join(', ')}. Fit ${eq} with fixed slope.`,['Intercept c',b-3,b+3,.25],k,`Minimise SSE for ${tag} by adjusting c.`,'Balance the signed residuals. The best intercept is the mean of y minus slope times input.',`Three adjusted values are ${b} and one is ${b+d}. Their mean is ${k}.`,c=>graph(eq,[0,4,-4,24],[x=>m*x+c],Y.map((y,x)=>[x,y,1]),`SSE = ${S(c)}   ·   Residuals   ${Y.map((y,x)=>fmt(y-m*x-c)).join('   ')}`,['Fitted line','Observations','Residuals'],Y.map((y,x)=>[x,y,x,m*x+c,2,''])),[
+[`For ${tag}, find the residual at x = 3 if c = ${b}.`,d,'Subtract the predicted height from the observation.',`${Y[3]} − ${m*3+b} = ${d}.`],
+[`Which intercept gives the smaller SSE for ${tag}, ${b} or ${k}?`,alt(String(k),String(b),'Equal SSE'),'Square each of the four residuals and add.',`At ${b} the SSE is ${S(b)}. At ${k} it falls to ${S(k)}.`],
+[`For ${tag}, use the best fixed-slope line to predict the output at 10.`,m*10+k,'Use your fitted intercept, even beyond the data.',`${m} × 10 + ${k} = ${m*10+k}. This extrapolation assumes the trend continues.`],
+[`For ${tag}, remove the last observation. By how much does the minimum SSE decrease?`,S(k),'The first three points already lie on a line of the specified slope.',`Their exact fit gives zero. The previous SSE was 3(${d}/4)² + (3 × ${d}/4)² = ${S(k)}.`]]]},
+`Why is the sum of residuals zero at the fitted intercept?|Subtracting their mean from the adjusted observations centres them at zero.
+What changes if you minimise absolute errors instead?|Use a median of the four adjusted observations. Three equal 3, so c = 3.
+Does doubling all vertical errors double SSE?|No. Each squared error becomes four times as large.
+Could a perfect fit on four inputs guarantee the value at 10?|No. Add a multiple of x(x−1)(x−2)(x−3). None of the observations change but the prediction at 10 does.
+If every observed value rises by 2, what happens to the fitted line?|The intercept increases by 2 and every residual stays unchanged.
+What happens if you duplicate the last point once?|It gets twice the weight. The adjusted mean is now 7 − 6/5 = 5.8.
+Is the largest absolute residual always proof of a recording error?|No. It may reflect real variation or a poor choice of model. Inspect the observation before excluding it.
+Prove the fitted intercept is unique.|Moving the best intercept by h adds 4h² to SSE because the original residuals sum to zero. Every nonzero change increases the loss.`,["Prove that the fitted intercept uniquely minimises SSE for these four observations at fixed slope.", "!At the mean of the adjusted observations, residuals rᵢ sum to zero.;Changing the intercept by h changes each residual to rᵢ − h.;Expanding squares changes SSE by −2h Σrᵢ + 4h².;The sum vanishes, leaving 4h², positive for every nonzero change.", "Expand the new squared residuals before adding.", "The loss increases in either direction. This is a global minimum."]);
+// Interactive deck
+if(typeof deck==="function")deck(20,`G Fit the exact line through (0, 1), (1, 2) and (3, 4).|1;1;l|Each unit of input adds one to the output.
+T Residuals are plotted in observation order. Mark the points whose predictions are too high.|-2,0,1,-1,3;0,3;1|Residual means observed minus predicted. Negative values indicate overprediction.
+P Plot the residuals at x = 1, 2, 3 when observations are 2, 5, 5 and predictions equal 2x.|1,0;2,1;3,-1|The vertical differences are 0, 1 and −1.
+B Select residual contributions that balance a residual of −5. The beam shows the required positive sum.|5;2;3;4;7|A fitted intercept gives zero total residual.
+E Pick the graph shape consistent with data (−2,4), (0,0), (2,4).|square;abs;down|The squared model fits all three observations.
+H Split a squared-error total of 20 so the larger squared residual on the left is four times the smaller.|20;16|Errors of magnitude 4 and 2 contribute 16 and 4.
+C Which checks help before extrapolating?|*Inspect residual patterns;*Test on unseen data;*Question whether the trend persists;Assume perfect fit guarantees future values|Training fit does not guarantee reliable predictions elsewhere.
+O Justify the least-squares intercept at fixed slope.|Subtract mx from each observation;Take the mean of those adjusted values;Centre the residuals at zero;Show shifting by h adds nh² to SSE|The cross term vanishes because residuals sum to zero.`,["Exact fit", "Read residuals", "Build the error plot", "Balance the errors", "Choose a model", "Squared contributions", "Extrapolation risk", "Why the mean wins"]);

@@ -1,0 +1,23 @@
+course(43,'The purple curve shows f. The second curve shows its slope. The straight line is tangent at the selected input.',(i,{graph,alt})=>{
+let a=i-4,s=i%2?-1:1,F=x=>s*((x-a)**3-3*(x-a)),D=x=>3*s*((x-a)**2-1),tag=`u = x${sign(-a)}`,k=a+(s===1?-1:1);
+return [`Use ${tag} and f = ${s===1?'u³ − 3u':'3u − u³'}.`,['Contact x',a-2,a+2,.125],k,`When ${tag}, locate the local maximum of f.`,'Look for a slope change from positive to negative.',`The slope changes from positive to negative at x = ${k}.`,v=>graph(tag,[a-2,a+2,-10,10],[F,D],[[v,F(v),0],[v,D(v),1]],`x = ${v} · f ≈ ${fmt(+F(v).toFixed(3))} · slope ≈ ${fmt(+D(v).toFixed(3))}`,['Function','Derivative','Tangent'],[[a-2,F(v)+D(v)*(a-2-v),a+2,F(v)+D(v)*(a+2-v),2,'']]),
+[`For ${tag}, find the derivative at the centre x = ${a}.`,-3*s,'Differentiate the cubic and substitute u = 0.',`The derivative is ${3*s}(u² − 1), giving ${-3*s}.`],
+[`For ${tag}, how does f behave strictly between its stationary inputs?`,alt(s===1?'Decreases':'Increases',s===1?'Increases':'Decreases','Remains constant'),'Inside the interval, u² is below 1.',`The derivative has the sign of ${-s} throughout the interior.`],
+[`For ${tag}, find the input of the local minimum.`,2*a-k,'The extrema lie one unit either side of the centre.',`The negative-to-positive derivative crossing occurs at ${2*a-k}.`]]},
+`Sign chart|For the cubic centred on −4, how many distinct stationary inputs are there?|2|Solve u² = 1. → The roots are −1 and 1 in the shifted coordinate.|Must every zero derivative give a turn?|No. The function x³ passes through zero with zero slope.
+Reflection|Negate the cubic centred on −3. Find its new slope at the centre.|-3|Reverse the original slope. → The value 3 becomes −3.|What happens to maxima?|They become minima, with the same inputs.
+Spacing|For the cubic centred on −2, how far apart are the stationary inputs?|2|Use symmetry. → Their shifted inputs are ±1.|How would doubling u inside the formula change this?|The spacing halves to 1.
+Height|For the cubic centred on −1, find the difference between the local maximum and local minimum heights.|4|Evaluate at both turns. → 2 − (−2) = 4.|Does a vertical shift affect the gap?|No. It adds the same constant to both heights.
+Inflection|For f = x³ − 3x, find f″(0).|0|Differentiate twice. → The second derivative is 6x.|Why is this an inflection?|The second derivative changes sign there.
+Constant|Add 17 to the cubic centred on 1. What is the new derivative at 1?|3|A vertical shift leaves slopes unchanged. → The centre slope remains 3.|Can a derivative graph reveal the original vertical shift?|No. One function value is also needed.
+Parallel|On the cubic centred on 2, find the other input with the same derivative as x = 0.|4|Reflect across x = 2. → Equal squared distances give the same slope.|Do equal slopes force equal heights?|No. The two tangents can be parallel at different heights.
+Reconstruction|Determine the turning points for f = 3u − u³ with u = x − 3.|!Differentiate to get 3(1 − u²).;Its zeros are u = −1 and 1, giving x = 2 and 4.;The sign pattern is negative, positive, negative.;Hence x = 2 is a local minimum and x = 4 a local maximum.|Track slope signs through each zero. → The two heights are −2 and 2.|Why are these only local extrema?|An odd cubic is unbounded both above and below.`);
+// Interactive deck
+if(typeof deck==="function")deck(43,`X Construct the monic polynomial with the same zeros as the derivative of x³ − 3x.|-1;1|Divide the derivative by 3.
+E Which curve represents the derivative of −x³/3?|down;neg;square|The derivative is −x².
+I Mark inputs where x³ − 3x is strictly increasing according to a positive derivative.|-3,-2,-1,0,1,2,3;0,1,5,6|The derivative is positive strictly outside [−1, 1].
+P Mark both turning points of 3x − x³.|-1,-2;1,2|The derivative vanishes at ±1. Substitute into the cubic.
+G Fit the tangent to x³ − 3x at the inflection point.|-3;0;l|The inflection is the origin, with slope −3.
+M Match each function to its derivative.|x³ + 17:3x²;2x²:4x;−x:−1;7:0|Constants disappear on differentiation.
+T Derivative samples are shown. Mark inputs where the tangent is parallel to a line of slope 3.|8,3,0,-1,0,3,8;1,5;-3|Parallel tangents require the same derivative, not equal heights.
+O Locate turns of 3u − u³ for u = x − 3.|Compute 3(1 − u²);Find x = 2 and 4;Check signs negative, positive, negative;Identify minimum then maximum|The derivative changes from negative to positive at 2 and reverses at 4.`,["The derivative zeros", "Reverse curvature", "Increasing intervals", "Locate the turns", "Inflection tangent", "Invisible constants", "Parallel tangents", "Read the sign chart"]);
